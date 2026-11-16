@@ -23,6 +23,11 @@ build/
 .env.*
 !.env.example
 
+# Sub-projects published as their own GitHub repos
+/react-task-board
+/saas-landing-page
+/lead-desk-demo
+
 # Temporary files
 *.tmp
 *.bak

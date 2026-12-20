@@ -1,0 +1,19 @@
+# Version control and local tooling
+.git
+.gitignore
+.vercel
+.vercelignore
+node_modules
+*.log
+
+# Files not needed by the deployed static site
+README.md
+netlify.toml
+*.mp4
+lead-desk-demo
+react-task-board
+saas-landing-page
+
+# Never upload environment files or secrets
+.env
+.env.*

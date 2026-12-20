@@ -3,6 +3,8 @@
 Single-page static portfolio for **Rana Muhammad Ashja**, AI Automation Engineer and founder of
 [TapSolve AI](https://tapsolve-ai.vercel.app).
 
+**Live site:** [https://rana-portfolio-gamma.vercel.app](https://rana-portfolio-gamma.vercel.app)
+
 ## Sections
 
 - Hero with "Open to work" badge, CV download, contact and TapSolve AI buttons
@@ -37,6 +39,10 @@ python -m http.server 8000
 portfolio/
 ├── index.html                     # The whole website
 ├── Rana_Muhammad_Ashja_CV.pdf     # CV, linked from the "Download CV" button
+├── vercel.json                    # Vercel config: clean URLs, cache and security headers
+├── .vercelignore                  # Files excluded from Vercel uploads
+├── robots.txt                     # Crawler rules + sitemap URL
+├── sitemap.xml                    # Sitemap with the live Vercel URL
 ├── netlify.toml                   # Netlify publish config and headers
 ├── assets/
 │   ├── site.css                   # Compiled Tailwind CSS
@@ -47,18 +53,22 @@ portfolio/
 └── README.md
 ```
 
-## Deployment (Netlify)
+## Deployment (Vercel)
 
-The site is plain static files published from the repository root (`publish = "."`).
-There is no build command. Pushing to the GitHub repository
-[itxrana125/portfolio](https://github.com/itxrana125/portfolio) deploys automatically if the
-Netlify site is linked to that repository; otherwise deploy manually with the Netlify CLI
-after logging in:
+The site is a static site published from the repository root (`outputDirectory: "."`, no build
+command). It is deployed as the Vercel project `rana-portfolio` at
+[https://rana-portfolio-gamma.vercel.app](https://rana-portfolio-gamma.vercel.app).
 
 ```bash
-npx netlify-cli login
-npx netlify-cli deploy --prod --dir .
+npx vercel@latest deploy --prod --yes
 ```
+
+`vercel.json` sets clean URLs, long cache lifetimes for `/assets/*`, `no-cache` for HTML, and
+security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`,
+`Permissions-Policy`). `.vercelignore` keeps `.git`, local folders, `.mp4` files, `README.md`,
+`netlify.toml` and environment files out of uploads.
+
+The old Netlify deployment and `netlify.toml` are kept as-is.
 
 ## Contact
 

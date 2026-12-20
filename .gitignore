@@ -13,6 +13,9 @@ desktop.ini
 *.log
 npm-debug.log*
 
+# Vercel local project link
+.vercel
+
 # Dependencies / build output (not used by this static site, but just in case)
 node_modules/
 dist/
@@ -32,3 +35,6 @@ build/
 *.tmp
 *.bak
 ~$*
+
+.vercel
+.env*

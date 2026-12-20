@@ -1,69 +1,69 @@
 # Personal Portfolio — Rana Muhammad Ashja
 
-A simple one-page portfolio website for an AI Automation Engineer.
-It shows who I am, my work experience, projects, skills, and ways to contact me.
+Single-page static portfolio for **Rana Muhammad Ashja**, AI Automation Engineer and founder of
+[TapSolve AI](https://tapsolve-ai.vercel.app).
 
-## What This Project Does
+## Sections
 
-This is a static website (single HTML file, no build tools). It has:
-
-- A hero section with a short intro and a CV download button
-- An "About" section with highlight stats
-- An experience timeline (jobs and internships)
-- Project cards (automation projects, a Flutter app, 3D web projects)
-- A skills section grouped by category
-- An education section
-- A contact section with WhatsApp, email, and LinkedIn buttons
-- Small touches: mobile menu, fade-in animations on scroll, sticky navbar
+- Hero with "Open to work" badge, CV download, contact and TapSolve AI buttons
+- About with highlight stats
+- Experience timeline (newest first)
+- Projects: featured TapSolve AI case study with screenshots, plus four project case studies
+- Skills grouped by category
+- Education
+- Work with TapSolve AI (freelance and client work) with LinkedIn, GitHub and email links
+- Contact section and footer
 
 ## Tech Stack
 
-- **HTML5** — the whole page is one file (`index.html`)
-- **Tailwind CSS** (via CDN) — styling
-- **Vanilla JavaScript** — mobile menu, scroll animations, sticky navbar
-- **Google Fonts** — Sora (headings) and Inter (body)
-
-No framework, no package manager, no build step.
+- **HTML5** — everything lives in `index.html`
+- **Tailwind CSS** — compiled to `assets/site.css` (no CDN, no build step needed to host)
+- **Vanilla JavaScript** — mobile menu, reveal-on-scroll, sticky navbar state
+- **Self-hosted fonts** — Sora (headings) and Inter (body) in `assets/fonts/`
 
 ## How to Run
 
-You don't need to install anything.
-
-1. Download or clone this repository.
-2. Open `index.html` in any modern browser.
-
-That's it.
-
-If you prefer a local server (optional):
+Open `index.html` in any modern browser, or serve the folder locally:
 
 ```bash
 # Python
 python -m http.server 8000
 # then open http://localhost:8000
-
-# or with Node.js
-npx serve
 ```
-
-## Screenshot
-
-<!-- Add a screenshot of the website here -->
-
-![Screenshot](screenshots/screenshot.png)
-
-> Note: the screenshot file does not exist yet — add one at `screenshots/screenshot.png` and it will show up here.
 
 ## Project Structure
 
 ```
 portfolio/
-├── index.html                        # The whole website (single file)
-├── Rana_Muhammad_Ashja_CV_Updated.pdf  # CV, linked from the "Download CV" button
+├── index.html                     # The whole website
+├── Rana_Muhammad_Ashja_CV.pdf     # CV, linked from the "Download CV" button
+├── netlify.toml                   # Netlify publish config and headers
+├── assets/
+│   ├── site.css                   # Compiled Tailwind CSS
+│   ├── og.png                     # Social share image (1200x630)
+│   ├── favicon.svg, favicon-32.png, apple-touch-icon.png
+│   ├── fonts/                     # Self-hosted Sora and Inter woff2 files
+│   └── tapsolve/                  # TapSolve AI project screenshots
 └── README.md
+```
+
+## Deployment (Netlify)
+
+The site is plain static files published from the repository root (`publish = "."`).
+There is no build command. Pushing to the GitHub repository
+[itxrana125/portfolio](https://github.com/itxrana125/portfolio) deploys automatically if the
+Netlify site is linked to that repository; otherwise deploy manually with the Netlify CLI
+after logging in:
+
+```bash
+npx netlify-cli login
+npx netlify-cli deploy --prod --dir .
 ```
 
 ## Contact
 
 - Email: itxrana125@gmail.com
-- WhatsApp: +92 329 9275232
+- WhatsApp: [wa.me/923299275232](https://wa.me/923299275232)
 - LinkedIn: [rana-muhummad-ashja](https://www.linkedin.com/in/rana-muhummad-ashja-b44717383)
+- GitHub: [itxrana125](https://github.com/itxrana125)
+- TapSolve AI: [tapsolve-ai.vercel.app](https://tapsolve-ai.vercel.app)
